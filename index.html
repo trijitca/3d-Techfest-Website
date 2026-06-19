@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>TECHFEST // Circuit</title>
+<meta name="description" content="Techfest — fly across a living circuit board through events, schedule, and registration." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-chip">
+      <svg viewBox="0 0 100 100"><rect x="30" y="30" width="40" height="40" rx="3"/><line x1="20" y1="40" x2="30" y2="40"/><line x1="20" y1="50" x2="30" y2="50"/><line x1="20" y1="60" x2="30" y2="60"/><line x1="70" y1="40" x2="80" y2="40"/><line x1="70" y1="50" x2="80" y2="50"/><line x1="70" y1="60" x2="80" y2="60"/><line x1="40" y1="20" x2="40" y2="30"/><line x1="50" y1="20" x2="50" y2="30"/><line x1="60" y1="20" x2="60" y2="30"/><line x1="40" y1="70" x2="40" y2="80"/><line x1="50" y1="70" x2="50" y2="80"/><line x1="60" y1="70" x2="60" y2="80"/></svg>
+    </div>
+    <p class="loader-label">BOOTING BOARD<span id="loaderPct">0%</span></p>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+  </div>
+</div>
+
+<!-- 3D canvas, fixed full-screen background -->
+<canvas id="scene"></canvas>
+
+<!-- Top nav -->
+<header class="nav">
+  <a href="#hero-section" class="logo">TECH<span class="accent">FEST</span></a>
+  <nav class="nav-links">
+    <a href="#about-section">ABOUT</a>
+    <a href="#events-section">EVENTS</a>
+    <a href="#timeline-section">SCHEDULE</a>
+    <a href="#register-section" class="nav-cta">REGISTER</a>
+  </nav>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollFill"></div>
+  </div>
+</header>
+
+<!-- Mouse / scroll hint -->
+<div class="scroll-hint" id="scrollHint">
+  <span>SCROLL TO POWER ON</span>
+  <div class="scroll-hint-line"></div>
+</div>
+
+<!-- Sections — these scrub the 3D camera as they cross viewport -->
+<main>
+
+  <section class="panel" id="hero-section" data-scene="hero">
+    <div class="panel-inner">
+      <p class="eyebrow"><span class="led"></span> SYSTEM ONLINE — TECHFEST 2026</p>
+      <h1>Build what<br>doesn't <span class="accent">exist</span> yet.</h1>
+      <p class="sub">Three days. One board. Every trace on this circuit is a team, an event, a deadline — fly through it to find yours.</p>
+      <a href="#about-section" class="btn btn-primary">Power On ↓</a>
+    </div>
+  </section>
+
+  <section class="panel panel-right" id="about-section" data-scene="about">
+    <div class="panel-inner">
+      <p class="kicker">// BOARD_SPEC</p>
+      <h2>This isn't a website.<br>It's a board you fly over.</h2>
+      <p class="sub">Techfest is run by students, for students who'd rather solder something at 3am than sleep. This year's fest is rendered as a single living PCB — every section below is a real location on the board behind you.</p>
+      <div class="spec-grid">
+        <div class="spec"><span class="spec-num">42</span><span class="spec-label">Hours of build time</span></div>
+        <div class="spec"><span class="spec-num">18</span><span class="spec-label">Events across 4 tracks</span></div>
+        <div class="spec"><span class="spec-num">₹3L</span><span class="spec-label">In prizes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="events-section" data-scene="events">
+    <div class="panel-inner panel-wide">
+      <p class="kicker">// COMPONENT_ARRAY</p>
+      <h2>Four tracks. Pick your component.</h2>
+      <div class="event-grid">
+        <article class="event-card" data-hover-target="0">
+          <span class="event-tag">TRACK_01</span>
+          <h3>Hardware Hack</h3>
+          <p>24hr build sprint. Bring a board, leave with a product. Solder smoke encouraged.</p>
+        </article>
+        <article class="event-card" data-hover-target="1">
+          <span class="event-tag">TRACK_02</span>
+          <h3>Robotics Arena</h3>
+          <p>Autonomous bots battle on a live obstacle course. Last chassis standing wins.</p>
+        </article>
+        <article class="event-card" data-hover-target="2">
+          <span class="event-tag">TRACK_03</span>
+          <h3>Code Circuit</h3>
+          <p>Competitive programming meets embedded systems. Optimize for milliseconds and milliamps.</p>
+        </article>
+        <article class="event-card" data-hover-target="3">
+          <span class="event-tag">TRACK_04</span>
+          <h3>Design Lab</h3>
+          <p>PCB layout and enclosure design judged by working engineers, not just renders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel-right" id="timeline-section" data-scene="timeline">
+    <div class="panel-inner">
+      <p class="kicker">// SIGNAL_PATH</p>
+      <h2>Three days.<br>One continuous trace.</h2>
+      <div class="trace-list">
+        <div class="trace-row"><span class="trace-day">DAY 01</span><span class="trace-event">Opening keynote + hardware kits handed out</span></div>
+        <div class="trace-row"><span class="trace-day">DAY 02</span><span class="trace-event">Build sprint runs through the night, mentors on call</span></div>
+        <div class="trace-row"><span class="trace-day">DAY 03</span><span class="trace-event">Demos, judging, and the closing prize ceremony</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="register-section" data-scene="register">
+    <div class="panel-inner center-panel">
+      <p class="kicker center">// FINAL_NODE</p>
+      <h2 class="center">Close the circuit.</h2>
+      <p class="sub center">Registration closes when the board fills. 600 seats, four tracks, one badge.</p>
+      <form class="register-form" id="registerForm">
+        <input type="text" placeholder="FULL NAME" required />
+        <input type="email" placeholder="EMAIL" required />
+        <button type="submit" class="btn btn-power">
+          <span class="power-ring"></span>
+          REGISTER NOW
+        </button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>TECHFEST 2026 — built on a board, not a template.</p>
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="scene.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
